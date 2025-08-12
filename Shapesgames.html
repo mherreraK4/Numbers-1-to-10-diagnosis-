@@ -1,0 +1,323 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2022.1">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+    span.s1 {font: 12.0px 'Apple Color Emoji'}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!doctype html&gt;</p>
+<p class="p1">&lt;html lang="en"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta charset="utf-8" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta name="viewport" content="width=device-width,initial-scale=1" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;title&gt;Shapes Match — Simple Game&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>:root{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--bg:#0f172a; --card:#0b1220; --accent:#7c3aed; --muted:#94a3b8; --glass: rgba(255,255,255,0.04);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--success:#16a34a; --danger:#ef4444;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>*{box-sizing:border-box}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>html,body{height:100%}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>body{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin:0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: linear-gradient(180deg,#071026 0%, #081028 100%);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color:#e6eef8; display:flex; align-items:center; justify-content:center; padding:20px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.wrap{width:100%; max-width:920px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>header{display:flex;gap:16px;align-items:center;justify-content:space-between;margin-bottom:18px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.title{display:flex;gap:12px;align-items:center}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.logo{width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#0ea5e9);display:grid;place-items:center;font-weight:700}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>h1{font-size:20px;margin:0}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>p.lead{margin:0;color:var(--muted);font-size:13px}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.panel{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 6px 18px rgba(2,6,23,0.6)}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.info{display:flex;gap:12px;align-items:center}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.stat{background:var(--glass);padding:10px 14px;border-radius:10px;min-width:92px;text-align:center}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.stat small{display:block;color:var(--muted);font-size:12px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.stat strong{display:block;font-size:18px}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.game-area{display:grid;grid-template-columns:1fr 320px;gap:18px;margin-top:18px}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* left: play area */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.play{min-height:360px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);border-radius:12px;padding:18px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.target{display:flex;flex-direction:column;align-items:center;gap:10px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.target .label{font-size:14px;color:var(--muted)}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.target .shape-wrap{width:140px;height:140px;display:grid;place-items:center}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.shapes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px;width:100%}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.shape-btn{background:transparent;border:0;border-radius:10px;padding:18px;cursor:pointer;display:grid;place-items:center;transition:transform .12s ease, box-shadow .12s ease}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.shape-btn:active{transform:scale(.98)}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.shape-btn:focus{outline:3px solid rgba(124,58,237,0.14)}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* right: controls */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.sidebar{display:flex;flex-direction:column;gap:12px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.controls{display:flex;flex-direction:column;gap:10px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>button.primary{background:linear-gradient(90deg,var(--accent),#06b6d4);border:0;padding:10px 14px;border-radius:10px;color:#021026;font-weight:700;cursor:pointer}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>button.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:8px;border-radius:10px;color:var(--muted);cursor:pointer}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.small{font-size:13px;color:var(--muted)}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.footer{margin-top:12px;color:var(--muted);font-size:13px}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* SVG shapes sizing */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>svg.shape{width:72px;height:72px}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.message{padding:10px;border-radius:8px;background:rgba(255,255,255,0.03);font-size:14px}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>@media (max-width:880px){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.game-area{grid-template-columns:1fr;}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.sidebar{order:2}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="wrap"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;header&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="title"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="logo"&gt;S&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;h1&gt;Shapes Match&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p class="lead"&gt;Click the shape that matches the target. Score points before the timer runs out!&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="info"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="stat"&gt;&lt;small&gt;Time&lt;/small&gt;&lt;strong id="time"&gt;60&lt;/strong&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="stat"&gt;&lt;small&gt;Score&lt;/small&gt;&lt;strong id="score"&gt;0&lt;/strong&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="stat"&gt;&lt;small&gt;Level&lt;/small&gt;&lt;strong id="level"&gt;1&lt;/strong&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/header&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="panel game-area"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="play"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="target"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="label"&gt;Target&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="shape-wrap" id="targetWrap" aria-live="polite"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="label small" id="targetName"&gt;—&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="shapes-grid" id="shapesGrid" role="list"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;!-- shape buttons injected here --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="message" id="messageArea"&gt;Good luck — click the matching shape!&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;aside class="sidebar"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="panel controls"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div style="display:flex;justify-content:space-between;align-items:center"&gt;&lt;strong&gt;Game Controls&lt;/strong&gt;&lt;small class="small"&gt;Difficulty adjusts with levels&lt;/small&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div style="height:8px"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button id="startBtn" class="primary"&gt;Start Game&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div style="height:8px"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button id="resetBtn" class="ghost"&gt;Reset&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;strong&gt;High Scores&lt;/strong&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="highscores" class="small" style="margin-top:8px"&gt;No scores yet&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;strong&gt;How to play&lt;/strong&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="small"&gt;A target shape appears at the top. Click the matching shape among the cards below before time runs out. Faster correct clicks score bonus points.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="panel"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;strong&gt;Settings&lt;/strong&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div style="height:10px"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;label class="small"&gt;Timer (seconds)&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;input id="timerInput" type="range" min="15" max="120" value="60" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div style="height:10px"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;label class="small"&gt;Number of choices&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;input id="choicesInput" type="range" min="3" max="6" value="6" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="footer"&gt;Built with <span class="s1">❤️</span> — click a shape to play. Want different shapes or colors? Ask me to customize it.&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/aside&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Simple Shapes Match Game</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const shapes = [</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{id:'circle', label:'Circle', svg: '&lt;svg class="shape" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"&gt;&lt;circle cx="50" cy="50" r="36"/&gt;&lt;/svg&gt;'},</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{id:'square', label:'Square', svg: '&lt;svg class="shape" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"&gt;&lt;rect x="20" y="20" width="60" height="60" rx="8"/&gt;&lt;/svg&gt;'},</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{id:'triangle', label:'Triangle', svg: '&lt;svg class="shape" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"&gt;&lt;polygon points="50,14 86,82 14,82"/&gt;&lt;/svg&gt;'},</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{id:'star', label:'Star', svg: '&lt;svg class="shape" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"&gt;&lt;polygon points="50,8 61,39 95,39 67,58 78,90 50,71 22,90 33,58 5,39 39,39"/&gt;&lt;/svg&gt;'},</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{id:'hexagon', label:'Hexagon', svg: '&lt;svg class="shape" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"&gt;&lt;polygon points="50,10 78,30 78,70 50,90 22,70 22,30"/&gt;&lt;/svg&gt;'}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const colors = ['#ef4444','#f97316','#f59e0b','#16a34a','#06b6d4','#7c3aed','#ec4899'];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Game state</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let score = 0; let level = 1; let timeLeft = 60; let timer = null; let target = null; let playing=false;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// DOM</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const timeEl = document.getElementById('time');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const scoreEl = document.getElementById('score');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const levelEl = document.getElementById('level');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const shapesGrid = document.getElementById('shapesGrid');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const targetWrap = document.getElementById('targetWrap');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const targetName = document.getElementById('targetName');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const messageArea = document.getElementById('messageArea');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const startBtn = document.getElementById('startBtn');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const resetBtn = document.getElementById('resetBtn');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const timerInput = document.getElementById('timerInput');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const choicesInput = document.getElementById('choicesInput');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const highscoresEl = document.getElementById('highscores');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function rnd(arr){ return arr[Math.floor(Math.random()*arr.length)]; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function pickTarget(){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const shape = rnd(shapes);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const color = rnd(colors);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return {shape, color};</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function renderTarget(){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>targetWrap.innerHTML = '';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if(!target) return;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>// add colored svg</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const container = document.createElement('div');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>container.innerHTML = target.shape.svg;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const svg = container.firstElementChild;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>svg.setAttribute('aria-hidden','true');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>svg.querySelectorAll('*').forEach(el=&gt;el.setAttribute('fill', target.color));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>targetWrap.appendChild(svg);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>targetName.textContent = `${target.shape.label} — ${target.color}`;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function makeChoiceButton(shapeObj, color){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const btn = document.createElement('button');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>btn.className = 'shape-btn';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>btn.type='button';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>btn.setAttribute('role','listitem');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>btn.setAttribute('data-shape', shapeObj.id);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>btn.setAttribute('aria-label', shapeObj.label + ' in color ' + color);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>btn.innerHTML = shapeObj.svg;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>// colorize</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const svg = btn.querySelector('svg');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>svg.querySelectorAll('*').forEach(el=&gt;el.setAttribute('fill', color));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>// click</p>
+<p class="p1"><span class="Apple-converted-space">      </span>btn.addEventListener('click', ()=&gt; onChoice(shapeObj.id, color, btn));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return btn;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function shuffle(a){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>for(let i=a.length-1;i&gt;0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return a;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function spawnChoices(){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>shapesGrid.innerHTML='';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const count = parseInt(choicesInput.value,10);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>// ensure target present</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const options = [ {shape:target.shape, color:target.color} ];</p>
+<p class="p1"><span class="Apple-converted-space">      </span>while(options.length &lt; count){</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const s = rnd(shapes);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const c = rnd(colors);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// avoid exact duplicate in options</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if(!options.some(o=&gt;o.shape.id===s.id &amp;&amp; o.color===c)) options.push({shape:s,color:c});</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>shuffle(options);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>options.forEach(opt=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const btn = makeChoiceButton(opt.shape,opt.color);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>shapesGrid.appendChild(btn);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function onChoice(shapeId, color, btn){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if(!playing) return;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const correct = shapeId === target.shape.id &amp;&amp; color === target.color;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if(correct){</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// compute speed bonus</p>
+<p class="p1"><span class="Apple-converted-space">        </span>score += 10 * level;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>messageArea.textContent = 'Nice! +'+(10*level)+' points.';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>timeLeft = Math.min(timeLeft + 2, parseInt(timerInput.value,10));</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// level up every 50 points</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if(score &gt;= level * 50){ level++; levelEl.textContent = level; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>scoreEl.textContent = score;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// make new target</p>
+<p class="p1"><span class="Apple-converted-space">        </span>target = pickTarget();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>renderTarget();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>spawnChoices();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>messageArea.textContent = 'Oops — not a match.';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>timeLeft = Math.max(0, timeLeft - 4);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>// slight feedback</p>
+<p class="p1"><span class="Apple-converted-space">      </span>btn.animate([{transform:'scale(1)'},{transform:'scale(.92)'},{transform:'scale(1)'}],{duration:160});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function tick(){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>timeLeft--; timeEl.textContent = timeLeft;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if(timeLeft &lt;= 0){ endGame(); }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function startGame(){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if(playing) return;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>score=0; level=1; scoreEl.textContent=score; levelEl.textContent=level;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>timeLeft = parseInt(timerInput.value,10); timeEl.textContent = timeLeft;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>playing = true; startBtn.textContent='Playing...'; startBtn.disabled=true;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>target = pickTarget(); renderTarget(); spawnChoices();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>messageArea.textContent = 'Go! Click the matching shape.';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>timer = setInterval(tick,1000);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function endGame(){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>clearInterval(timer); timer=null; playing=false; startBtn.disabled=false; startBtn.textContent='Start Game';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>messageArea.textContent = `Game Over — your score: ${score}`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>saveHighscore(score);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderHighscores();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function resetGame(){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>clearInterval(timer); timer=null; playing=false; score=0; level=1; timeLeft = parseInt(timerInput.value,10);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>scoreEl.textContent=score; levelEl.textContent=level; timeEl.textContent=timeLeft; target=null; targetWrap.innerHTML=''; targetName.textContent='—'; shapesGrid.innerHTML=''; messageArea.textContent='Game reset. Press Start to play.';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// simple localStorage highscores</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function saveHighscore(s){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const list = JSON.parse(localStorage.getItem('shapes_highscores')||'[]');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>list.push({score:s,date:new Date().toISOString()});</p>
+<p class="p1"><span class="Apple-converted-space">      </span>list.sort((a,b)=&gt;b.score-a.score);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>localStorage.setItem('shapes_highscores', JSON.stringify(list.slice(0,6)));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function renderHighscores(){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const list = JSON.parse(localStorage.getItem('shapes_highscores')||'[]');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if(list.length===0){highscoresEl.textContent='No scores yet';return}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>highscoresEl.innerHTML = list.map((h,i)=&gt;`#${i+1} — ${h.score} pts`).join('&lt;br&gt;');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// wire events</p>
+<p class="p1"><span class="Apple-converted-space">    </span>startBtn.addEventListener('click', startGame);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>resetBtn.addEventListener('click', resetGame);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// update timer display when slider moves</p>
+<p class="p1"><span class="Apple-converted-space">    </span>timerInput.addEventListener('input', ()=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if(!playing) timeEl.textContent = timerInput.value;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// initialize</p>
+<p class="p1"><span class="Apple-converted-space">    </span>renderHighscores(); timeEl.textContent = timerInput.value; scoreEl.textContent=score; levelEl.textContent=level;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// accessibility: keyboard selection</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.addEventListener('keydown', (e)=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if(e.key === ' ' &amp;&amp; !playing){ startGame(); }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
